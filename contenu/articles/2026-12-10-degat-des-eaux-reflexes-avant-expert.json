@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-10",
+  "date_maj": "2026-12-11",
+  "slug": "degat-des-eaux-reflexes-avant-expert",
+  "categorie": "Sinistres",
+  "titre": "Dégât des eaux : les 5 réflexes à adopter avant le passage de l'expert",
+  "titre_seo": "Dégât des eaux : 5 réflexes avant l'expert | WI SERVICES",
+  "description": "Couper l'eau, photographier, déclarer dans les délais, constat amiable, séchage : les bons réflexes après un dégât des eaux.",
+  "resume": "Couper l'eau, photographier, déclarer dans les délais, remplir le constat amiable, faire sécher sans attendre : les bons gestes qui limitent les dommages et facilitent votre indemnisation.",
+  "visuel": {
+    "surtitre": "Sinistres · Conseils",
+    "titre": "Dégât des eaux",
+    "sous_titre": "Les 5 réflexes avant le passage de l'expert",
+    "icone": "goutte"
+  },
+  "chapo": "Une fuite, une canalisation qui cède, un appartement voisin inondé : un dégât des eaux se gère dès les premières heures. Voici les cinq réflexes qui limitent les dommages et facilitent votre indemnisation.",
+  "sections": [
+    {
+      "titre": "1. Coupez l’eau et sécurisez les lieux",
+      "paragraphes": [
+        "Fermez le robinet d’arrivée d’eau. Si l’eau a atteint des prises, des appareils ou le tableau électrique, coupez aussi l’électricité. Prévenez ensuite votre syndic ou votre propriétaire, ainsi que vos voisins si la fuite peut venir de chez eux ou les toucher.",
+        "Mettez ensuite à l’abri ce qui peut l’être : surélevez les meubles, retirez les tapis et les objets posés au sol, éloignez les appareils électriques. Épongez l’eau stagnante avec des serpillières ou un aspirateur à eau, sans brancher d’appareil dans une pièce encore mouillée."
+      ]
+    },
+    {
+      "titre": "2. Photographiez tous les dégâts",
+      "paragraphes": [
+        "Avant de nettoyer, photographiez et filmez les murs, les plafonds, les sols, le mobilier et les objets endommagés. Ces preuves appuient votre déclaration et facilitent le travail de l’expert.",
+        "Notez la date et l’heure de la découverte, puis dressez une première liste des biens touchés : meubles, électroménager, revêtements, vêtements. Rassemblez les factures ou les photos d’achat qui permettront d’estimer leur valeur."
+      ]
+    },
+    {
+      "titre": "3. Déclarez le sinistre à votre assureur",
+      "paragraphes": [
+        "Prévenez votre assureur dès que vous constatez le sinistre, par téléphone, en ligne ou par courrier. Joignez vos photos et, si possible, une première liste des biens touchés.",
+        "Gardez une copie de votre déclaration et notez le numéro de dossier communiqué par l’assureur : il vous sera demandé à chaque échange, notamment lors de la visite de l’expert."
+      ]
+    },
+    {
+      "titre": "4. Remplissez un constat amiable dégât des eaux",
+      "paragraphes": [
+        "Si un voisin ou les parties communes sont concernés, remplissez avec eux un constat amiable dégât des eaux. Il permet aux assureurs d’établir l’origine de la fuite et les responsabilités de chacun.",
+        "Chaque partie signe le même document, en garde un exemplaire et l’envoie à son propre assureur. Si l’origine de la fuite n’est pas certaine, décrivez simplement ce que vous avez constaté : ce sont ensuite les assureurs qui établissent les responsabilités."
+      ]
+    },
+    {
+      "titre": "5. Faites sécher et assainir sans attendre",
+      "paragraphes": [
+        "L’humidité qui stagne favorise les moisissures et les mauvaises odeurs. Aérez, évacuez l’eau et faites intervenir un professionnel pour le séchage et la désinfection. Conservez les biens abîmés jusqu’au passage de l’expert.",
+        "Un mur ou une cloison peut sembler sec en surface et rester humide en profondeur. Avant de repeindre ou de reposer un revêtement, faites contrôler le taux d’humidité : refaire trop tôt, c’est risquer de voir revenir les taches et les moisissures."
+      ]
+    }
+  ],
+  "a_retenir": "Votre déclaration doit parvenir à l'assureur dans le délai fixé par votre contrat, qui ne peut pas être inférieur à 5 jours ouvrés.",
+  "encart": {
+    "titre": "Comment WI SERVICES vous accompagne",
+    "texte": "À Marseille et dans les Bouches-du-Rhône, nous intervenons pour le pompage, le séchage avec déshumidificateurs, le nettoyage et la désinfection des pièces touchées. Nous réalisons un diagnostic humidité gratuit et vous remettons les photos et le devis détaillé demandés par l'expert. Selon votre contrat, la prestation peut être prise en charge par votre assurance habitation."
+  }
+}

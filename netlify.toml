@@ -1,0 +1,3 @@
+# Site wiservices.fr : Netlify publie le dossier site/ tel quel, sans étape de construction.
+[build]
+  publish = "site"
