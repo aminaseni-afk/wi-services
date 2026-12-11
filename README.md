@@ -40,6 +40,7 @@ Ne modifiez pas à la main `site/blog/` ni `site/sitemap.xml` : ils sont recré�
 | `sections` | 3 à 8 sections : `titre` et `paragraphes` (1 à 4). |
 | `a_retenir` | Facultatif : encadré « À retenir ». |
 | `encart` | Facultatif : `titre` et `texte` du bloc d'appel en bas d'article. |
+| `video` | Facultatif : `src`, `poster` et `titre` d'une vidéo verticale affichée après l'introduction (fichiers dans `site/assets/`). |
 
 ## Règles de contenu
 

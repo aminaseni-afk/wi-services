@@ -55,5 +55,10 @@
   "encart": {
     "titre": "Comment WI SERVICES vous accompagne",
     "texte": "À Marseille et dans les Bouches-du-Rhône, nous intervenons pour le pompage, le séchage avec déshumidificateurs, le nettoyage et la désinfection des pièces touchées. Nous réalisons un diagnostic humidité gratuit et vous remettons les photos et le devis détaillé demandés par l'expert. Selon votre contrat, la prestation peut être prise en charge par votre assurance habitation."
+  },
+  "video": {
+    "src": "/assets/video/reflexes-degat-des-eaux.mp4",
+    "poster": "/assets/img/video-degat-des-eaux.jpg",
+    "titre": "En vidéo : les réflexes après un dégât des eaux"
   }
 }

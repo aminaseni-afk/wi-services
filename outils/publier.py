@@ -318,6 +318,13 @@ def page_article(a, articles):
 <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #2F6AAE">À retenir</div>
 <p style="margin: 0; font-size: 17px; line-height: 1.6">{e(a["a_retenir"])}</p>
 </aside>'''
+    video = ''
+    if a.get('video'):
+        v = a['video']
+        video = (f'<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">'
+                 f'<video src="{e(v["src"])}" poster="{e(v["poster"])}" controls playsinline preload="none" aria-label="{e(v["titre"])}" '
+                 f'style="display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #0B1830"></video>'
+                 f'<figcaption style="font-size: 15px; color: #4A5B73">{e(v["titre"])}</figcaption></figure>')
     enc = a.get('encart') or ENCART_PAR_DEFAUT
     encart = f'''<section style="background: #112240; color: #ffffff; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 25px; line-height: 1.25; font-weight: 700">{e(enc["titre"])}</h2>
@@ -334,7 +341,7 @@ def page_article(a, articles):
 <div style="font-size: 14.5px; color: #6A7A90">Publié le <time datetime="{a["date"]}">{date_fr(a["date"])}</time> · {lecture(a)} min de lecture · Par l'équipe WI SERVICES</div>
 {visuel(a)}
 <p style="margin: 0; font-size: 20px; line-height: 1.6; color: #33445C">{e(a["chapo"])}</p>
-
+{video}
 {sections}
 
 {retenir}
