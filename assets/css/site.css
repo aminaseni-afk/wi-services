@@ -1,0 +1,21 @@
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/fira-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/fira-sans-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/fira-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/fira-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/fira-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/fira-sans-latin-800-normal.woff2) format('woff2')}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#112240;background:#fff;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%}
+img{height:auto}
+a{color:#2F6AAE}a:hover{color:#112240}
+input,select,textarea,button{font:inherit}
+:focus-visible{outline:3px solid #96C4EA;outline-offset:2px}
+.lien-evitement{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#112240;padding:10px 14px;border-radius:6px}
+.lien-evitement:focus{left:8px}
+.legal{max-width:760px;margin:0 auto;padding:48px 20px 72px;line-height:1.7;font-size:17px;color:#33445C}
+.legal h1{font-size:clamp(30px,5vw,42px);line-height:1.15;color:#112240;margin:0 0 8px}
+.legal h2{font-size:22px;color:#112240;margin:36px 0 8px}
+.legal ul{padding-left:20px}
+@media (max-width:820px){.nav-main{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.video-fond{display:none}}
