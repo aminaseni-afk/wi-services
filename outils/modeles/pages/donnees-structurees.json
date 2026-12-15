@@ -1,0 +1,162 @@
+{
+  "accueil": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://wiservices.fr/#entreprise",
+      "name": "WI SERVICES",
+      "description": "Entreprise de nettoyage professionnel à Marseille, Aix-en-Provence et dans les Bouches-du-Rhône : remise en état après sinistre, fins de chantier, bases vie, bureaux, copropriétés et vitrerie.",
+      "slogan": "Le soin du détail.",
+      "url": "https://wiservices.fr/",
+      "telephone": "+33650791331",
+      "email": "contact@wiservices.fr",
+      "image": "https://wiservices.fr/assets/img/francois-et-wakil-wi-services.jpg",
+      "logo": "https://wiservices.fr/assets/img/logo-wi-services.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "100 avenue de Saint-Antoine",
+        "postalCode": "13015",
+        "addressLocality": "Marseille",
+        "addressRegion": "Provence-Alpes-Côte d'Azur",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 43.3706503,
+        "longitude": 5.3563188
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Marseille"
+        },
+        {
+          "@type": "City",
+          "name": "Aix-en-Provence"
+        },
+        {
+          "@type": "City",
+          "name": "Aubagne"
+        },
+        {
+          "@type": "City",
+          "name": "Allauch"
+        },
+        {
+          "@type": "City",
+          "name": "Plan-de-Cuques"
+        },
+        {
+          "@type": "City",
+          "name": "Cassis"
+        },
+        {
+          "@type": "City",
+          "name": "La Ciotat"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Bouches-du-Rhône"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/wiservices.fr/",
+        "https://maps.google.com/maps?cid=12487413155271381692"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Prestations de nettoyage professionnel",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Remise en état après sinistre"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Nettoyage de fin de chantier"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Bases vie et bungalows de chantier"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Bureaux et locaux professionnels"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Copropriétés et parties communes"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Vitrerie"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://wiservices.fr/#site",
+      "url": "https://wiservices.fr/",
+      "name": "WI SERVICES",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://wiservices.fr/#entreprise"
+      }
+    }
+  ],
+  "faq": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Intervenez-vous en urgence après un dégât des eaux ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. Appelez-nous au 06 50 79 13 31 : nous organisons l’intervention dans les meilleurs délais pour limiter les dégâts, puis nous réalisons les photos et le devis utiles à votre déclaration."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Le nettoyage après sinistre peut-il être pris en charge par l’assurance ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selon votre contrat, la prestation peut être prise en charge par votre assurance habitation. Nous vous remettons un devis détaillé et des photos pour faciliter l’échange avec l’expert."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles zones couvrez-vous ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marseille et l’ensemble des Bouches-du-Rhône, notamment Aix-en-Provence, Aubagne, Allauch, Plan-de-Cuques, Cassis et La Ciotat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Proposez-vous des contrats d’entretien réguliers ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, pour les bureaux, commerces, copropriétés et bases vie : la fréquence, les horaires et le cahier des charges sont définis avec vous."
+        }
+      }
+    ]
+  }
+}

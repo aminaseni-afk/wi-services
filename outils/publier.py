@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Blog WI SERVICES : génère les pages du blog à partir des articles de contenu/articles/.
+"""Site WI SERVICES : génère toutes les pages du site et le blog.
 
-    python3 outils/publier.py              génère les pages du blog et le plan du site
+    python3 outils/publier.py              génère les pages, le blog et le plan du site
     python3 outils/publier.py --verifier   génère, puis contrôle les liens internes du site
+
+Les pages (Accueil, Prestations, Sinistres...) sont assemblées à partir de outils/modeles/ :
+entete.html (menu), le contenu de la page dans pages/, contact.html (formulaire de devis,
+ajouté en bas de chaque page) et pied.html.
 
 Chaque article est un fichier JSON nommé AAAA-MM-JJ-slug.json (voir README.md).
 Le script n'utilise que la bibliothèque standard de Python.
@@ -55,13 +59,47 @@ ENCART_PAR_DEFAUT = {
              'Bouches-du-Rhône. Devis détaillé et gratuit sous 24 h.',
 }
 
-PAGES_FIXES = [  # (chemin, priorité) pour le plan du site
-    ('/', '1.0'),
-    ('/blog/', '0.8'),
-    ('/mentions-legales/', '0.2'),
-    ('/politique-confidentialite/', '0.2'),
+# Pages du site : chemin, fichier de contenu (outils/modeles/pages/), titre, description, onglet du menu,
+# priorité dans le plan du site (None : absente du plan et non indexée), formulaire de contact en bas.
+PAGES = [
+    {'chemin': '/', 'fichier': 'accueil', 'onglet': '/', 'priorite': '1.0',
+     'titre': 'Entreprise de nettoyage à Marseille | WI SERVICES',
+     'description': 'Nettoyage professionnel à Marseille et dans les Bouches-du-Rhône : sinistres, fins de chantier, '
+                    'bureaux, copropriétés. Devis gratuit sous 24 h.'},
+    {'chemin': '/prestations/', 'fichier': 'prestations', 'onglet': '/prestations/', 'priorite': '0.9',
+     'titre': 'Prestations de nettoyage à Marseille | WI SERVICES', 'nom': 'Prestations',
+     'description': 'Sinistres, fins de chantier, bases vie, bureaux, copropriétés et vitrerie : les prestations de '
+                    'nettoyage de WI SERVICES à Marseille et dans les Bouches-du-Rhône.'},
+    {'chemin': '/sinistres/', 'fichier': 'sinistres', 'onglet': '/sinistres/', 'priorite': '0.9',
+     'titre': 'Nettoyage après sinistre à Marseille | WI SERVICES', 'nom': 'Sinistres',
+     'description': 'Dégât des eaux, incendie, vandalisme : pompage, séchage, nettoyage et traitement des odeurs à '
+                    'Marseille. Photos et devis détaillé pour votre assurance.'},
+    {'chemin': '/realisations/', 'fichier': 'realisations', 'onglet': '/realisations/', 'priorite': '0.7',
+     'titre': 'Nos réalisations en photos et vidéos | WI SERVICES', 'nom': 'Réalisations',
+     'description': 'Avant et après : fins de chantier, vitrerie, bases vie et entretien, photographiés par nos '
+                    'équipes à Marseille et dans les Bouches-du-Rhône.'},
+    {'chemin': '/entreprise/', 'fichier': 'entreprise', 'onglet': '/entreprise/', 'priorite': '0.6',
+     'titre': 'L\'entreprise, notre méthode, vos avis | WI SERVICES', 'nom': 'L\'entreprise',
+     'description': 'WI SERVICES, entreprise de nettoyage fondée à Marseille par François Seni et Wakil : notre '
+                    'méthode d\'intervention et les avis de nos clients.'},
+    {'chemin': '/contact/', 'fichier': 'contact', 'onglet': '/contact/', 'priorite': '0.8',
+     'titre': 'Contact et devis gratuit | WI SERVICES', 'nom': 'Contact',
+     'description': 'Demandez votre devis gratuit à WI SERVICES : 06 50 79 13 31, contact@wiservices.fr, '
+                    '100 avenue de Saint-Antoine, 13015 Marseille.'},
+    {'chemin': '/mentions-legales/', 'fichier': 'mentions-legales', 'priorite': '0.2',
+     'titre': 'Mentions légales | WI SERVICES',
+     'description': 'Mentions légales du site wiservices.fr, édité par WI SERVICES, entreprise de nettoyage à Marseille.'},
+    {'chemin': '/politique-confidentialite/', 'fichier': 'politique-confidentialite', 'priorite': '0.2',
+     'titre': 'Politique de confidentialité | WI SERVICES',
+     'description': 'Comment WI SERVICES collecte, utilise et protège les données transmises via le site wiservices.fr.'},
+    {'chemin': '/merci/', 'fichier': 'merci', 'priorite': None, 'contact': False,
+     'titre': 'Demande envoyée | WI SERVICES',
+     'description': 'Votre demande de devis a bien été envoyée à WI SERVICES.'},
+    {'chemin': '/404.html', 'fichier': '404', 'priorite': None,
+     'titre': 'Page introuvable | WI SERVICES',
+     'description': 'Cette page n\'existe pas ou a été déplacée.'},
 ]
-DATE_PAGES_FIXES = '2026-12-10'
+DATE_PAGES_FIXES = '2026-12-15'
 
 
 def e(texte):
@@ -222,8 +260,9 @@ def charger_articles():
 
 # ------------------------------------------------------------------ morceaux de page
 
-def tete(titre, description, chemin, og_type='website', jsonld=None, extra=''):
+def tete(titre, description, chemin, og_type='website', jsonld=None, extra='', indexer=True):
     url = BASE + chemin
+    robots = '' if indexer else '<meta name="robots" content="noindex, follow">\n'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ''
     return f'''<!doctype html>
 <html lang="fr">
@@ -232,7 +271,7 @@ def tete(titre, description, chemin, og_type='website', jsonld=None, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="WI SERVICES">
 <meta property="og:locale" content="fr_FR">
@@ -253,14 +292,28 @@ def tete(titre, description, chemin, og_type='website', jsonld=None, extra=''):
 {ld}</head>'''
 
 
-def page(titre, description, chemin, entete, contenu, og_type='website', jsonld=None, extra='', script=''):
-    return f'''{tete(titre, description, chemin, og_type, jsonld, extra)}
+def entete(onglet, contact=True):
+    """Le menu, avec l'onglet de la page en cours mis en évidence."""
+    s = modele('entete.html')
+    if onglet:
+        s = s.replace(f'<a href="{onglet}">', f'<a href="{onglet}" aria-current="page">')
+    if not contact:  # pas de formulaire en bas de cette page : le bouton mène à la page Contact
+        s = s.replace('href="#devis"', 'href="/contact/"')
+    return s
+
+
+def page(titre, description, chemin, contenu, onglet=None, contact=True, indexer=True,
+         og_type='website', jsonld=None, extra='', script=''):
+    entete_page = entete(onglet, contact)
+    if contact:
+        contenu = contenu + '\n\n' + modele('contact.html')
+    return f'''{tete(titre, description, chemin, og_type, jsonld, extra, indexer)}
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <div style="width: 100%; font-family: 'Fira Sans', system-ui, sans-serif; color: #112240; background: #ffffff">
 
-{entete}
+{entete_page}
 <main id="contenu">
 
 {contenu}
@@ -331,7 +384,7 @@ def page_article(a, articles):
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #D5E3F1">{e(enc["texte"])}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="tel:+33650791331" style="background: #96C4EA; color: #112240; font-weight: 700; font-size: 16px; padding: 15px 22px; border-radius: 6px; text-decoration: none">Appeler le 06 50 79 13 31</a>
-<a href="/#devis" style="border: 1px solid #8FA6C2; color: #ffffff; font-weight: 600; font-size: 16px; padding: 14px 20px; border-radius: 6px; text-decoration: none">Demander un devis gratuit</a>
+<a href="#devis" style="border: 1px solid #8FA6C2; color: #ffffff; font-weight: 600; font-size: 16px; padding: 14px 20px; border-radius: 6px; text-decoration: none">Demander un devis gratuit</a>
 </div>
 </section>'''
     corps = f'''<article style="max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 22px">
@@ -364,7 +417,7 @@ def page_article(a, articles):
             {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': f'{BASE}/blog/'},
             {'@type': 'ListItem', 'position': 3, 'name': court, 'item': BASE + chemin}]}]}
     extra = f'<meta property="article:published_time" content="{a["date"]}">\n'
-    return page(a['titre_seo'], a['description'], chemin, modele('entete-article.html'), corps,
+    return page(a['titre_seo'], a['description'], chemin, corps, onglet='/blog/',
                 og_type='article', jsonld=jsonld, extra=extra)
 
 
@@ -456,9 +509,7 @@ def page_blog(articles):
 <div style="max-width: 1200px; margin: 0 auto; padding: 48px 20px clamp(56px, 8vw, 88px); display: flex; flex-direction: column; gap: 40px">
 {liste}
 </div>
-</section>
-
-{modele("blog-appel.html")}'''
+</section>'''
     jsonld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Blog', '@id': f'{BASE}/blog/#blog', 'name': 'Le blog WI SERVICES', 'url': f'{BASE}/blog/',
          'inLanguage': 'fr-FR',
@@ -471,14 +522,63 @@ def page_blog(articles):
             {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': f'{BASE}/blog/'}]}]}
     return page('Blog nettoyage professionnel à Marseille | WI SERVICES',
                 'Conseils de professionnels du nettoyage : sinistres, fins de chantier, copropriétés et entretien des locaux à Marseille.',
-                '/blog/', modele('entete-blog.html'), corps, jsonld=jsonld, extra=extra, script=script)
+                '/blog/', corps, onglet='/blog/', jsonld=jsonld, extra=extra, script=script)
+
+
+def derniers_articles(articles):
+    """Bloc « Le blog » de la page d'accueil : les 3 derniers articles."""
+    if not articles:
+        return ''
+    cartes = '\n\n'.join(carte(a) for a in articles[:3])
+    return f'''<section aria-labelledby="blog-titre" style="background: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 88px) 20px; display: flex; flex-direction: column; gap: 36px">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6AAE">Le blog</div>
+<h2 id="blog-titre" style="margin: 0; font-size: clamp(29px, 4.2vw, 40px); line-height: 1.12; font-weight: 800">Nos derniers conseils de professionnels</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+
+{cartes}
+
+</div>
+<a href="/blog/" style="align-self: flex-start; background: #112240; color: #ffffff; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 6px; text-decoration: none">Voir tous les articles</a>
+</div>
+</section>'''
+
+
+def pages_du_site(articles):
+    """Les pages fixes du site : {fichier de sortie : html}."""
+    with open(os.path.join(MODELES, 'pages', 'donnees-structurees.json'), encoding='utf-8') as f:
+        ld = json.load(f)
+    sorties = {}
+    for p in PAGES:
+        contenu = modele(os.path.join('pages', p['fichier'] + '.html'))
+        contenu = contenu.replace('<!-- derniers-articles -->', derniers_articles(articles))
+        graphe = []
+        if p['chemin'] == '/':
+            graphe = ld['accueil']
+        elif p.get('nom'):
+            graphe = [{'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': f'{BASE}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': p['nom'], 'item': BASE + p['chemin']}]}]
+        if p['chemin'] == '/prestations/':
+            graphe.append(ld['faq'])
+        jsonld = {'@context': 'https://schema.org', '@graph': graphe} if graphe else None
+        html_page = page(p['titre'], p['description'], p['chemin'], contenu, onglet=p.get('onglet'),
+                         contact=p.get('contact', True), indexer=p['priorite'] is not None, jsonld=jsonld)
+        sortie = p['chemin'].strip('/') or ''
+        sortie = os.path.join(SITE, sortie) if sortie.endswith('.html') else os.path.join(SITE, sortie, 'index.html')
+        sorties[sortie] = html_page
+    return sorties
 
 
 def plan_du_site(articles):
     derniere = articles[0]['date'] if articles else DATE_PAGES_FIXES
     lignes = []
-    for chemin, prio in PAGES_FIXES:
-        date = max(derniere, DATE_PAGES_FIXES) if chemin == '/blog/' else DATE_PAGES_FIXES
+    fixes = [(p['chemin'], p['priorite']) for p in PAGES if p['priorite']]
+    fixes.insert(1, ('/blog/', '0.8'))
+    for chemin, prio in fixes:
+        date = max(derniere, DATE_PAGES_FIXES) if chemin in ('/', '/blog/') else DATE_PAGES_FIXES
         lignes.append(f'  <url><loc>{BASE}{chemin}</loc><lastmod>{date}</lastmod><priority>{prio}</priority></url>')
     for a in articles:
         lignes.append(f'  <url><loc>{BASE}/blog/{a["slug"]}/</loc><lastmod>{a.get("date_maj", a["date"])}</lastmod><priority>0.7</priority></url>')
@@ -529,12 +629,16 @@ def main():
         ecrire(os.path.join(SITE, 'blog', a['slug'], 'index.html'), page_article(a, articles))
     ecrire(os.path.join(SITE, 'blog', 'index.html'), page_blog(articles))
     ecrire(os.path.join(SITE, 'sitemap.xml'), plan_du_site(articles))
+    pages = pages_du_site(articles)
+    for chemin, contenu in pages.items():
+        ecrire(chemin, contenu)
     connus = {a['slug'] for a in articles}
     for dossier in sorted(glob.glob(os.path.join(SITE, 'blog', '*', ''))):
         nom = os.path.basename(os.path.dirname(dossier))
         if nom not in connus:
             print(f'Attention : site/blog/{nom}/ ne correspond à aucun article (à supprimer à la main si besoin)')
     print(f'{len(articles)} article(s) généré(s), page Blog et plan du site à jour.')
+    print(f'{len(pages)} page(s) du site générée(s) : accueil, prestations, sinistres, réalisations, entreprise, contact...')
     if '--verifier' in sys.argv:
         problemes = verifier_liens()
         if problemes:

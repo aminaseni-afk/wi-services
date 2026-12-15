@@ -12,13 +12,20 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | `contenu/articles/` | Les articles du blog, un fichier JSON par article. |
 | `contenu/a-publier/` | Les articles prêts, publiés automatiquement un par semaine. |
 | `contenu/a-paraitre.json` | Les sujets annoncés dans « Prochains articles » sur la page Blog. |
-| `outils/publier.py` | Génère les pages du blog, la page Blog et le plan du site (`site/sitemap.xml`). |
+| `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Réalisations, L'entreprise, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
 | `outils/publication_auto.py` | Publie le prochain article de `contenu/a-publier/`. |
 | `.github/workflows/article-de-la-semaine.yml` | Lance `publication_auto.py` chaque mardi matin. |
-| `outils/modeles/` | En-têtes, pied de page et blocs communs utilisés par le script. |
+| `outils/modeles/` | Le menu (`entete.html`), le formulaire de devis ajouté en bas de chaque page (`contact.html`) et le pied de page (`pied.html`). |
+| `outils/modeles/pages/` | Le contenu de chaque page du site, un fichier par page. |
 | `netlify.toml` | Indique à Netlify de publier le dossier `site/`. |
 
-Ne modifiez pas à la main `site/blog/` ni `site/sitemap.xml` : ils sont recréés par le script.
+Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/`) ni `site/sitemap.xml` : elles sont recréées par le script.
+
+## Modifier une page du site
+
+1. Modifier le texte dans `outils/modeles/pages/` (par exemple `prestations.html`). Pour le menu, c'est `outils/modeles/entete.html`, pour le formulaire de devis `outils/modeles/contact.html` : la modification s'applique alors à toutes les pages.
+2. Lancer `python3 outils/publier.py --verifier`.
+3. Envoyer sur `main` (une mise en ligne Netlify).
 
 ## Publier un article
 
