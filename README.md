@@ -10,8 +10,11 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | --- | --- |
 | `site/` | Les fichiers publiés : pages, images, vidéo, polices. |
 | `contenu/articles/` | Les articles du blog, un fichier JSON par article. |
+| `contenu/a-publier/` | Les articles prêts, publiés automatiquement un par semaine. |
 | `contenu/a-paraitre.json` | Les sujets annoncés dans « Prochains articles » sur la page Blog. |
 | `outils/publier.py` | Génère les pages du blog, la page Blog et le plan du site (`site/sitemap.xml`). |
+| `outils/publication_auto.py` | Publie le prochain article de `contenu/a-publier/`. |
+| `.github/workflows/article-de-la-semaine.yml` | Lance `publication_auto.py` chaque mardi matin. |
 | `outils/modeles/` | En-têtes, pied de page et blocs communs utilisés par le script. |
 | `netlify.toml` | Indique à Netlify de publier le dossier `site/`. |
 
@@ -22,6 +25,22 @@ Ne modifiez pas à la main `site/blog/` ni `site/sitemap.xml` : ils sont recré�
 1. Créer `contenu/articles/AAAA-MM-JJ-titre-court.json` en partant d'un article existant.
 2. Lancer `python3 outils/publier.py --verifier`. Le script refuse de générer si une règle n'est pas respectée et dit quoi corriger.
 3. Envoyer sur `main` : `git add -A && git commit -m "Blog : ..." && git push`.
+
+## Publication automatique chaque semaine
+
+Chaque mardi vers 7 h 15 (heure de Paris), GitHub publie seul l'article suivant de la file d'attente et l'envoie sur `main` : Netlify met le site en ligne une fois, comme pour une publication à la main.
+
+1. Déposer les articles prêts dans `contenu/a-publier/`, nommés `01-titre-court.json`, `02-titre-court.json`… Ils partent dans cet ordre, un par semaine. Le champ `date` n'est pas utile : le script met la date du jour de la publication.
+2. Vérifier la file : `python3 outils/publication_auto.py --verifier`.
+3. Envoyer sur `main` : `git add -A && git commit -m "Blog : articles en attente" && git push`.
+
+Ce que fait le script le mardi :
+
+- il prend le premier article de la file, lui donne la date du jour et le range dans `contenu/articles/` ;
+- il retire son titre de `contenu/a-paraitre.json` (« Prochains articles ») s'il y figure ;
+- il regénère le blog et contrôle les liens, puis GitHub envoie le tout sur `main`.
+
+Rien n'est publié si la file est vide, ou si un article a déjà été publié moins de 7 jours avant (par exemple à la main). Si le prochain article ne respecte pas une règle, rien n'est publié et GitHub envoie un e-mail d'échec : corriger l'article, puis relancer depuis l'onglet **Actions** du dépôt, « Article de la semaine », bouton **Run workflow**. Le même bouton permet de publier sans attendre le mardi.
 
 ## Champs d'un article
 

@@ -1,0 +1,42 @@
+# Publie chaque mardi matin le prochain article de contenu/a-publier/ (voir README.md).
+# Un seul envoi sur main par semaine, donc une seule mise en ligne Netlify.
+name: Article de la semaine
+
+on:
+  schedule:
+    - cron: '17 6 * * 2'   # mardi 7 h 17 à Paris l'hiver, 8 h 17 l'été (l'heure GitHub est UTC)
+  workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: article-de-la-semaine
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publier le prochain article en attente
+        run: python3 outils/publication_auto.py
+
+      - name: Envoyer sur main
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Rien de nouveau cette semaine."
+            exit 0
+          fi
+          titre=$(git status --porcelain contenu/articles | sed -n 's/^?? //p' | head -1 | xargs -r python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["titre"])')
+          git config user.name "Publication automatique WI SERVICES"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Blog : ${titre:-article de la semaine}"
+          git push origin HEAD:main
