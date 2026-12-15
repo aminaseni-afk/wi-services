@@ -525,27 +525,6 @@ def page_blog(articles):
                 '/blog/', corps, onglet='/blog/', jsonld=jsonld, extra=extra, script=script)
 
 
-def derniers_articles(articles):
-    """Bloc « Le blog » de la page d'accueil : les 3 derniers articles."""
-    if not articles:
-        return ''
-    cartes = '\n\n'.join(carte(a) for a in articles[:3])
-    return f'''<section aria-labelledby="blog-titre" style="background: #ffffff">
-<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 88px) 20px; display: flex; flex-direction: column; gap: 36px">
-<div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6AAE">Le blog</div>
-<h2 id="blog-titre" style="margin: 0; font-size: clamp(29px, 4.2vw, 40px); line-height: 1.12; font-weight: 800">Nos derniers conseils de professionnels</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
-
-{cartes}
-
-</div>
-<a href="/blog/" style="align-self: flex-start; background: #112240; color: #ffffff; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 6px; text-decoration: none">Voir tous les articles</a>
-</div>
-</section>'''
-
-
 def pages_du_site(articles):
     """Les pages fixes du site : {fichier de sortie : html}."""
     with open(os.path.join(MODELES, 'pages', 'donnees-structurees.json'), encoding='utf-8') as f:
@@ -553,7 +532,6 @@ def pages_du_site(articles):
     sorties = {}
     for p in PAGES:
         contenu = modele(os.path.join('pages', p['fichier'] + '.html'))
-        contenu = contenu.replace('<!-- derniers-articles -->', derniers_articles(articles))
         graphe = []
         if p['chemin'] == '/':
             graphe = ld['accueil']

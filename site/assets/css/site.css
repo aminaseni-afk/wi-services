@@ -35,3 +35,8 @@ input,select,textarea,button{font:inherit}
 @media (max-width:980px){.nav-main{display:none!important}.menu-mobile{display:block}}
 @media (max-width:400px){.bouton-devis{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.video-fond{display:none}}
+.tuile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E3EAF2;border-radius:10px;padding:18px 20px;color:#112240;font-size:17px;font-weight:700;text-decoration:none}
+.tuile svg{width:28px!important;height:28px!important;flex-shrink:0}
+.tuile:hover{border-color:#2F6AAE;color:#2F6AAE}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+@media (max-width:560px){.tuiles{grid-template-columns:1fr 1fr;gap:10px}.tuile{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;font-size:15px;line-height:1.3}}
