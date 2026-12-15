@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "slug": "bureaux-protocole-entretien",
+  "categorie": "Entreprises",
+  "titre": "Bureaux : le protocole d'entretien qui fait la différence",
+  "titre_seo": "Entretien de bureaux : un protocole clair | WI SERVICES",
+  "description": "Zones, fréquences, points de contact, horaires, contrôle : comment construire un protocole d'entretien de bureaux clair et vérifiable.",
+  "resume": "Des bureaux bien entretenus ne doivent rien au hasard. Un protocole écrit fixe ce qui est fait, où, à quel rythme et comment le vérifier. Voici comment le construire pour vos locaux.",
+  "visuel": {
+    "surtitre": "Entreprises · Méthode",
+    "titre": "Entretien de bureaux",
+    "sous_titre": "Le protocole qui fait la différence",
+    "icone": "bureau"
+  },
+  "chapo": "Des bureaux propres un jour et négligés le lendemain : c'est souvent le signe qu'aucune méthode n'a été fixée. Un protocole d'entretien écrit dit ce qui doit être fait, où, à quel rythme et comment le contrôler. Que vos locaux soient à Marseille, à Aix-en-Provence ou ailleurs dans les Bouches-du-Rhône, voici comment le construire.",
+  "sections": [
+    {
+      "titre": "Pourquoi écrire un protocole d'entretien",
+      "paragraphes": [
+        "Un protocole écrit garantit le même résultat, quelle que soit la personne qui intervient. Il évite les oublis, les doublons et les malentendus du type « je pensais que ce n'était pas compris ».",
+        "Il donne aussi à l'entreprise des repères clairs pour vérifier la prestation. Plutôt qu'une impression générale, on contrôle des points précis, définis à l'avance avec le prestataire.",
+        "Enfin, il facilite l'arrivée d'un nouvel agent ou un remplacement pendant les congés : tout est écrit, la personne sait immédiatement par où commencer, quels produits utiliser et quelles consignes respecter dans chaque pièce."
+      ]
+    },
+    {
+      "titre": "1. Découper les locaux par zones",
+      "paragraphes": [
+        "Tous les espaces n'ont pas les mêmes besoins. On distingue en général l'accueil, les bureaux individuels, les espaces ouverts, les salles de réunion, les sanitaires, la cuisine ou l'espace pause, les circulations et les locaux techniques ou d'archives.",
+        "Pour chaque zone, le protocole liste les tâches et leur fréquence. Une zone très fréquentée, comme l'accueil ou les sanitaires, demande des passages plus réguliers qu'une salle d'archives. Le bon rythme dépend de votre effectif, de vos horaires et de l'accueil ou non de clients : il se définit lors d'une visite des locaux."
+      ]
+    },
+    {
+      "titre": "2. Ne pas oublier les points de contact",
+      "paragraphes": [
+        "Poignées de porte, interrupteurs, boutons d'ascenseur, rampes, robinets, téléphones et équipements partagés de la cuisine : ce sont les surfaces que tout le monde touche. Elles méritent une attention particulière à chaque passage.",
+        "Pour les postes de travail, il faut décider ensemble de ce qui est nettoyé. Beaucoup d'entreprises demandent par exemple de ne pas déplacer les documents posés sur les bureaux : le protocole le précise noir sur blanc."
+      ]
+    },
+    {
+      "titre": "3. Sanitaires et espace pause : hygiène et méthode",
+      "paragraphes": [
+        "Dans les sanitaires et la cuisine, on utilise des produits adaptés à chaque surface et on respecte leur mode d'emploi. Le réapprovisionnement des consommables, comme le savon, le papier et les sacs poubelle, fait partie du protocole.",
+        "Un code couleur pour les lavettes et les seaux évite de passer d'une zone à l'autre avec le même matériel : celui des sanitaires ne sert jamais dans la cuisine. C'est une règle simple qui limite la contamination croisée."
+      ]
+    },
+    {
+      "titre": "4. Horaires, accès et confidentialité",
+      "paragraphes": [
+        "L'entretien se fait souvent avant l'arrivée des équipes ou après leur départ, pour ne gêner personne. Le protocole fixe les créneaux, la gestion des clés ou des badges, la procédure d'alarme et la personne à prévenir en cas d'imprévu.",
+        "La discrétion fait partie du métier : les agents ne lisent pas les documents, ne touchent pas aux écrans et respectent les zones signalées comme confidentielles. Ces règles sont rappelées à chaque nouvelle personne qui intervient sur le site."
+      ]
+    },
+    {
+      "titre": "5. Contrôler et ajuster régulièrement",
+      "paragraphes": [
+        "Une fiche de passage par zone, signée ou cochée à chaque intervention, permet de savoir ce qui a été fait. Un référent côté entreprise centralise les remarques et les transmet au prestataire.",
+        "Un point régulier entre le référent et le responsable de la prestation permet d'adapter le protocole : nouvelle salle, changement d'horaires, période plus chargée. Le protocole vit avec vos locaux."
+      ]
+    },
+    {
+      "titre": "6. Prévoir les interventions ponctuelles",
+      "paragraphes": [
+        "En plus de l'entretien courant, certaines tâches reviennent moins souvent : lavage des vitres, nettoyage en profondeur des sols, dépoussiérage des parties hautes. Les inscrire au calendrier évite de les repousser indéfiniment.",
+        "Un réaménagement, des travaux ou un déménagement demandent aussi une intervention spécifique, avant le retour des équipes. Les vitres des locaux proches d'une route passante s'encrassent souvent plus vite : leur rythme de lavage se règle selon ce que vous constatez sur place."
+      ]
+    }
+  ],
+  "a_retenir": "Un bon protocole tient en quelques pages : les zones, les tâches, leur fréquence, les horaires, les règles de confidentialité et la façon de contrôler. Il se revoit dès que vos locaux ou vos besoins changent.",
+  "encart": {
+    "titre": "Un protocole construit avec vous",
+    "texte": "WI SERVICES assure l'entretien de bureaux, de commerces et de locaux professionnels à Marseille, à Aix-en-Provence et dans les Bouches-du-Rhône. Nous visitons vos locaux, nous établissons avec vous le protocole adapté à votre activité et nous vous remettons un devis détaillé."
+  }
+}
