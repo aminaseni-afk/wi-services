@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Campagnes publicitaires : fichiers privés, ce dépôt est public
+microsoft-ads/
