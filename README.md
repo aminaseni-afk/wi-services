@@ -12,11 +12,14 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | `contenu/articles/` | Les articles du blog, un fichier JSON par article. |
 | `contenu/a-publier/` | Les articles prêts, publiés automatiquement un par semaine. |
 | `contenu/a-paraitre.json` | Les sujets annoncés dans « Prochains articles » sur la page Blog. |
-| `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Réalisations, L'entreprise, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
+| `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Restaurants, Réalisations, L'entreprise, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
 | `outils/publication_auto.py` | Publie le prochain article de `contenu/a-publier/`. |
 | `.github/workflows/article-de-la-semaine.yml` | Lance `publication_auto.py` chaque mardi matin. |
 | `outils/modeles/` | Le menu (`entete.html`), le formulaire de devis ajouté en bas de chaque page (`contact.html`) et le pied de page (`pied.html`). |
 | `outils/modeles/pages/` | Le contenu de chaque page du site, un fichier par page. |
+| `outils/suivi.json` | Les identifiants Google Ads. Vides : ni bandeau de cookies ni code Google sur le site. |
+| `outils/modeles/bandeau-cookies.html` | Le texte du bandeau de cookies. |
+| `site/assets/js/suivi.js` | Le bandeau de cookies et le comptage des demandes de devis. |
 | `netlify.toml` | Indique à Netlify de publier le dossier `site/`. |
 
 Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/`) ni `site/sitemap.xml` : elles sont recréées par le script.
@@ -26,6 +29,26 @@ Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/`) ni `site/
 1. Modifier le texte dans `outils/modeles/pages/` (par exemple `prestations.html`). Pour le menu, c'est `outils/modeles/entete.html`, pour le formulaire de devis `outils/modeles/contact.html` : la modification s'applique alors à toutes les pages.
 2. Lancer `python3 outils/publier.py --verifier`.
 3. Envoyer sur `main` (une mise en ligne Netlify).
+
+## Compter les demandes de devis venues de Google Ads
+
+Le suivi est prêt mais éteint. Pour l'allumer :
+
+1. Dans Google Ads, créer la conversion « Formulaire de devis » et noter son identifiant (`AW-` suivi de chiffres) et son libellé.
+2. Les copier dans `outils/suivi.json` :
+
+   ```json
+   {
+     "google_ads": "AW-…",
+     "conversion_formulaire": "…"
+   }
+   ```
+
+3. Lancer `python3 outils/publier.py --verifier`, puis envoyer sur `main`.
+
+Le site affiche alors un bandeau « Tout refuser / Tout accepter » et un lien « Gérer les cookies » en bas de page, et la politique de confidentialité est complétée. Rien n'est chargé depuis Google sans l'accord du visiteur. Avec son accord, une demande est comptée quand le formulaire vient d'être envoyé et que la page `/merci/` s'affiche.
+
+Dans les modèles, le texte placé entre `<!-- avec-suivi -->` et `<!-- /avec-suivi -->` n'apparaît que si le suivi est allumé, et celui entre `<!-- sans-suivi -->` et `<!-- /sans-suivi -->` que s'il est éteint.
 
 ## Publier un article
 

@@ -10,6 +10,8 @@ entete.html (menu), le contenu de la page dans pages/, contact.html (formulaire 
 ajouté en bas de chaque page) et pied.html.
 
 Chaque article est un fichier JSON nommé AAAA-MM-JJ-slug.json (voir README.md).
+Les identifiants Google Ads sont dans outils/suivi.json : tant qu'ils sont vides, le site n'a
+ni bandeau de cookies ni code Google.
 Le script n'utilise que la bibliothèque standard de Python.
 """
 import datetime
@@ -25,6 +27,7 @@ SITE = os.path.join(RACINE, 'site')
 DOSSIER_ARTICLES = os.path.join(RACINE, 'contenu', 'articles')
 FICHIER_A_PARAITRE = os.path.join(RACINE, 'contenu', 'a-paraitre.json')
 MODELES = os.path.join(RACINE, 'outils', 'modeles')
+FICHIER_SUIVI = os.path.join(RACINE, 'outils', 'suivi.json')
 BASE = 'https://wiservices.fr'
 
 CATEGORIES = ['Sinistres', 'Chantiers', 'Copropriétés', 'Entreprises', 'Conseils pratiques']
@@ -60,7 +63,8 @@ ENCART_PAR_DEFAUT = {
 }
 
 # Pages du site : chemin, fichier de contenu (outils/modeles/pages/), titre, description, onglet du menu,
-# priorité dans le plan du site (None : absente du plan et non indexée), formulaire de contact en bas.
+# priorité dans le plan du site (None : absente du plan et non indexée), formulaire de contact en bas,
+# date de la page si elle est plus récente que DATE_PAGES_FIXES, prestation déjà choisie dans ce formulaire.
 PAGES = [
     {'chemin': '/', 'fichier': 'accueil', 'onglet': '/', 'priorite': '1.0',
      'titre': 'Entreprise de nettoyage à Marseille | WI SERVICES',
@@ -74,6 +78,11 @@ PAGES = [
      'titre': 'Nettoyage après sinistre à Marseille | WI SERVICES', 'nom': 'Sinistres',
      'description': 'Dégât des eaux, incendie, vandalisme : pompage, séchage, nettoyage et traitement des odeurs à '
                     'Marseille. Photos et devis détaillé pour votre assurance.'},
+    {'chemin': '/nettoyage-restaurant-marseille/', 'fichier': 'nettoyage-restaurant-marseille',
+     'onglet': '/prestations/', 'priorite': '0.8', 'date': '2026-12-23', 'prestation': 'Restaurant',
+     'titre': 'Nettoyage de restaurant à Marseille | WI SERVICES', 'nom': 'Restaurants',
+     'description': 'Salle, sols, sanitaires, vitrines : le nettoyage de votre restaurant à Marseille et '
+                    'Aix-en-Provence, en dehors du service. Devis gratuit sous 24 h.'},
     {'chemin': '/realisations/', 'fichier': 'realisations', 'onglet': '/realisations/', 'priorite': '0.7',
      'titre': 'Nos réalisations en photos et vidéos | WI SERVICES', 'nom': 'Réalisations',
      'description': 'Avant et après : fins de chantier, vitrerie, bases vie et entretien, photographiés par nos '
@@ -120,9 +129,29 @@ def date_fr(iso):
     return f'{jour} {MOIS[d.month - 1]} {d.year}'
 
 
+def lire_suivi():
+    """Identifiants Google Ads (outils/suivi.json), ou None tant qu'ils sont vides."""
+    try:
+        with open(FICHIER_SUIVI, encoding='utf-8') as f:
+            s = json.load(f)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f'outils/suivi.json : fichier illisible ({exc})')
+    compte, formulaire = s.get('google_ads', '').strip(), s.get('conversion_formulaire', '').strip()
+    if not compte and not formulaire:
+        return None
+    if not re.fullmatch(r'AW-\d{6,}', compte) or not re.fullmatch(r'[\w-]{8,}', formulaire):
+        raise ValueError('outils/suivi.json : « google_ads » attend AW- suivi de chiffres et '
+                         '« conversion_formulaire » le libellé de la conversion. Remplir les deux, ou aucun.')
+    return {'compte': compte, 'conversion': f'{compte}/{formulaire}'}
+
+
 def modele(nom):
+    """Un modèle, sans les passages entre <!-- avec-suivi --> (ou <!-- sans-suivi -->) qui ne servent pas."""
     with open(os.path.join(MODELES, nom), encoding='utf-8') as f:
-        return f.read().strip()
+        s = f.read()
+    a_garder, a_retirer = ('avec', 'sans') if lire_suivi() else ('sans', 'avec')
+    s = re.sub(rf'<!-- {a_retirer}-suivi -->\n?.*?<!-- /{a_retirer}-suivi -->\n?', '', s, flags=re.S)
+    return re.sub(rf'<!-- /?{a_garder}-suivi -->\n?', '', s).strip()
 
 
 # ------------------------------------------------------------------ lecture et contrôle des articles
@@ -302,11 +331,32 @@ def entete(onglet, contact=True):
     return s
 
 
+def formulaire(prestation=None):
+    """Le formulaire de devis, avec la prestation de la page déjà choisie dans la liste."""
+    s = modele('contact.html')
+    if prestation:
+        option = f'<option>{e(prestation)}</option>'
+        if option not in s:
+            raise ValueError(f'« {prestation} » absent de la liste des prestations (outils/modeles/contact.html)')
+        s = s.replace(option, option.replace('<option>', '<option selected>'))
+    return s
+
+
+def bandeau_cookies():
+    """Le bandeau de consentement et le script de suivi, si Google Ads est configuré."""
+    suivi = lire_suivi()
+    if not suivi:
+        return ''
+    return (modele('bandeau-cookies.html')
+            + f'\n<script src="/assets/js/suivi.js" data-compte="{e(suivi["compte"])}"'
+              f' data-conversion="{e(suivi["conversion"])}" defer></script>\n')
+
+
 def page(titre, description, chemin, contenu, onglet=None, contact=True, indexer=True,
-         og_type='website', jsonld=None, extra='', script=''):
+         og_type='website', jsonld=None, extra='', script='', prestation=None):
     entete_page = entete(onglet, contact)
     if contact:
-        contenu = contenu + '\n\n' + modele('contact.html')
+        contenu = contenu + '\n\n' + formulaire(prestation)
     return f'''{tete(titre, description, chemin, og_type, jsonld, extra, indexer)}
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -321,7 +371,7 @@ def page(titre, description, chemin, contenu, onglet=None, contact=True, indexer
 </main>
 {modele('pied.html')}
 </div>
-{script}
+{bandeau_cookies()}{script}
 </body>
 </html>
 '''
@@ -543,7 +593,8 @@ def pages_du_site(articles):
             graphe.append(ld['faq'])
         jsonld = {'@context': 'https://schema.org', '@graph': graphe} if graphe else None
         html_page = page(p['titre'], p['description'], p['chemin'], contenu, onglet=p.get('onglet'),
-                         contact=p.get('contact', True), indexer=p['priorite'] is not None, jsonld=jsonld)
+                         contact=p.get('contact', True), indexer=p['priorite'] is not None, jsonld=jsonld,
+                         prestation=p.get('prestation'))
         sortie = p['chemin'].strip('/') or ''
         sortie = os.path.join(SITE, sortie) if sortie.endswith('.html') else os.path.join(SITE, sortie, 'index.html')
         sorties[sortie] = html_page
@@ -553,10 +604,10 @@ def pages_du_site(articles):
 def plan_du_site(articles):
     derniere = articles[0]['date'] if articles else DATE_PAGES_FIXES
     lignes = []
-    fixes = [(p['chemin'], p['priorite']) for p in PAGES if p['priorite']]
-    fixes.insert(1, ('/blog/', '0.8'))
-    for chemin, prio in fixes:
-        date = max(derniere, DATE_PAGES_FIXES) if chemin in ('/', '/blog/') else DATE_PAGES_FIXES
+    fixes = [(p['chemin'], p['priorite'], p.get('date', DATE_PAGES_FIXES)) for p in PAGES if p['priorite']]
+    fixes.insert(1, ('/blog/', '0.8', DATE_PAGES_FIXES))
+    for chemin, prio, maj in fixes:
+        date = max(derniere, maj) if chemin in ('/', '/blog/') else maj
         lignes.append(f'  <url><loc>{BASE}{chemin}</loc><lastmod>{date}</lastmod><priority>{prio}</priority></url>')
     for a in articles:
         lignes.append(f'  <url><loc>{BASE}/blog/{a["slug"]}/</loc><lastmod>{a.get("date_maj", a["date"])}</lastmod><priority>0.7</priority></url>')
@@ -596,6 +647,10 @@ def verifier_liens():
 
 def main():
     articles, erreurs, alertes = charger_articles()
+    try:
+        lire_suivi()
+    except ValueError as exc:
+        erreurs.append(str(exc))
     for a in alertes:
         print('Attention :', a)
     if erreurs:
