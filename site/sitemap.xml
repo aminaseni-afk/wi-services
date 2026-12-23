@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wiservices.fr/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
-  <url><loc>https://wiservices.fr/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wiservices.fr/prestations/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wiservices.fr/sinistres/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wiservices.fr/realisations/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wiservices.fr/entreprise/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wiservices.fr/contact/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wiservices.fr/mentions-legales/</loc><lastmod>2026-12-15</lastmod><priority>0.2</priority></url>
-  <url><loc>https://wiservices.fr/politique-confidentialite/</loc><lastmod>2026-12-15</lastmod><priority>0.2</priority></url>
+  <url><loc>https://wiservices.fr/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
+  <url><loc>https://wiservices.fr/blog/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wiservices.fr/prestations/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wiservices.fr/nettoyage-copropriete-marseille/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wiservices.fr/nettoyage-bureaux-marseille/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wiservices.fr/nettoyage-commerces-restaurants-marseille/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wiservices.fr/nettoyage-fin-de-chantier-marseille/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wiservices.fr/sinistres/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wiservices.fr/realisations/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wiservices.fr/entreprise/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wiservices.fr/contact/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wiservices.fr/mentions-legales/</loc><lastmod>2026-12-23</lastmod><priority>0.2</priority></url>
+  <url><loc>https://wiservices.fr/politique-confidentialite/</loc><lastmod>2026-12-23</lastmod><priority>0.2</priority></url>
   <url><loc>https://wiservices.fr/blog/fin-de-chantier-nettoyage-de-livraison/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://wiservices.fr/blog/bureaux-protocole-entretien/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://wiservices.fr/blog/degat-des-eaux-reflexes-avant-expert/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
