@@ -1,0 +1,34 @@
+<section id="devis" style="background: #112240; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 88px) 20px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #96C4EA">Devis gratuit</div>
+<h2 style="margin: 0; font-size: clamp(29px, 4.2vw, 40px); line-height: 1.12; font-weight: 800">Parlons de votre immeuble</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D5E3F1">Décrivez votre besoin : nous vous répondons rapidement et vous adressons un devis détaillé sous 24 h.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 12px 16px; font-size: 16px">
+<dt style="color: #96C4EA">Téléphone</dt><dd style="margin: 0"><a href="tel:+33650791331" style="color: #ffffff; font-weight: 700; text-decoration: none">06 50 79 13 31</a></dd>
+<dt style="color: #96C4EA">E-mail</dt><dd style="margin: 0"><a href="mailto:contact@wiservices.fr" style="color: #ffffff; text-decoration: none">contact@wiservices.fr</a></dd>
+<dt style="color: #96C4EA">Adresse</dt><dd style="margin: 0">100 avenue de Saint-Antoine, 13015 Marseille</dd>
+<dt style="color: #96C4EA">Zone</dt><dd style="margin: 0">Marseille et 30 km alentour</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; color: #AFC3D9">Suivez nos chantiers au quotidien</div>
+<a href="https://www.instagram.com/wiservices.fr/" style="align-self: flex-start; border: 1px solid #3A5378; color: #ffffff; font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 6px; text-decoration: none">Instagram · @wiservices.fr</a>
+</div>
+</div>
+<form name="devis" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="site_web" style="position: relative; flex: 1 1 480px; min-width: 0; background: #ffffff; color: #112240; border-radius: 10px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom et prénom<input type="text" name="nom" required maxlength="120" autocomplete="name" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Téléphone<input type="tel" name="telephone" required maxlength="40" autocomplete="tel" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse de l'immeuble<input type="text" name="adresse_lieu" required maxlength="200" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail (facultatif)<input type="email" autocomplete="email" name="email" maxlength="160" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre de lots (facultatif)<input type="text" name="nombre_lots" maxlength="20" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Passages par semaine (facultatif)<input type="text" name="passages_semaine" maxlength="40" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Prestation<select name="prestation" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px; background: #ffffff"><option>Remise en état après sinistre</option><option>Fin de chantier</option><option>Bases vie et bungalows</option><option>Bureaux et locaux professionnels</option><option selected>Copropriété</option><option>Vitrerie</option><option>Autre demande</option></select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Votre besoin (facultatif)<textarea name="message" rows="4" maxlength="5000" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1px solid #B8CAE0; border-radius: 6px"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #4A5B73"><input type="checkbox" name="rgpd" value="oui" required style="margin-top: 3px"><span>J'accepte que mes données soient utilisées pour traiter ma demande de devis (<a href="/politique-confidentialite/">politique de confidentialité</a>).</span></label>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="source"><input type="hidden" name="campagne"><input type="hidden" name="groupe_annonces"><input type="hidden" name="mot_cle">
+<button type="submit" style="grid-column: 1 / -1; font: inherit; font-size: 17px; font-weight: 700; background: #112240; color: #ffffff; padding: 16px; border: 0; border-radius: 6px; cursor: pointer">Envoyer ma demande</button>
+</form>
+</div>
+</section>
+

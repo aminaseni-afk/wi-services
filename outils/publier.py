@@ -70,6 +70,26 @@ PAGES = [
      'titre': 'Prestations de nettoyage à Marseille | WI SERVICES', 'nom': 'Prestations',
      'description': 'Sinistres, fins de chantier, bases vie, bureaux, copropriétés et vitrerie : les prestations de '
                     'nettoyage de WI SERVICES à Marseille et dans les Bouches-du-Rhône.'},
+    {'chemin': '/nettoyage-copropriete-marseille/', 'fichier': 'nettoyage-copropriete-marseille',
+     'onglet': '/prestations/', 'priorite': '0.9', 'contact': 'contact-copropriete.html',
+     'titre': 'Nettoyage de copropriété à Marseille | WI SERVICES', 'nom': 'Nettoyage de copropriété',
+     'description': 'Halls, escaliers, ascenseurs, vitrages, conteneurs : nettoyage de copropriété à Marseille et '
+                    '30 km alentour. Dès 120 € HT par mois. Devis gratuit sous 24 h.'},
+    {'chemin': '/nettoyage-bureaux-marseille/', 'fichier': 'nettoyage-bureaux-marseille',
+     'onglet': '/prestations/', 'priorite': '0.9', 'contact': 'contact-bureaux.html',
+     'titre': 'Nettoyage de bureaux à Marseille | WI SERVICES', 'nom': 'Nettoyage de bureaux',
+     'description': 'Bureaux, commerces, restaurants : entretien quotidien ou hebdomadaire, hors de vos horaires, à '
+                    'Marseille et 30 km alentour. Devis gratuit sous 24 h.'},
+    {'chemin': '/nettoyage-commerces-restaurants-marseille/', 'fichier': 'nettoyage-commerces-restaurants-marseille',
+     'onglet': '/prestations/', 'priorite': '0.8', 'contact': 'contact-bureaux.html',
+     'titre': 'Nettoyage commerce et restaurant à Marseille | WI SERVICES', 'nom': 'Commerces et restaurants',
+     'description': 'Vitrines, salle et sols prêts avant l\'ouverture : nettoyage de commerces et de restaurants à '
+                    'Marseille et 30 km alentour. Devis gratuit sous 24 h.'},
+    {'chemin': '/nettoyage-fin-de-chantier-marseille/', 'fichier': 'nettoyage-fin-de-chantier-marseille',
+     'onglet': '/prestations/', 'priorite': '0.9', 'contact': 'contact-chantier.html',
+     'titre': 'Nettoyage fin de chantier à Marseille | WI SERVICES', 'nom': 'Nettoyage de fin de chantier',
+     'description': 'Poussière, vitres, sols, traces de peinture et de plâtre : nettoyage de fin de chantier et de '
+                    'bases vie à Marseille. Devis gratuit sous 24 h.'},
     {'chemin': '/sinistres/', 'fichier': 'sinistres', 'onglet': '/sinistres/', 'priorite': '0.9',
      'titre': 'Nettoyage après sinistre à Marseille | WI SERVICES', 'nom': 'Sinistres',
      'description': 'Dégât des eaux, incendie, vandalisme : pompage, séchage, nettoyage et traitement des odeurs à '
@@ -99,7 +119,7 @@ PAGES = [
      'titre': 'Page introuvable | WI SERVICES',
      'description': 'Cette page n\'existe pas ou a été déplacée.'},
 ]
-DATE_PAGES_FIXES = '2026-12-15'
+DATE_PAGES_FIXES = '2026-12-23'
 
 
 def e(texte):
@@ -302,11 +322,30 @@ def entete(onglet, contact=True):
     return s
 
 
+# Suivi simple, sans cookie : l'origine lue dans l'adresse (utm_...) remplit les champs cachés du formulaire
+# et suit le visiteur quand il clique vers une autre page du site.
+SUIVI = '''<script>
+(function () {
+  var p = new URLSearchParams(location.search), c = {utm_source: 'source', utm_campaign: 'campagne', utm_content: 'groupe_annonces', utm_term: 'mot_cle'}, q = new URLSearchParams();
+  p.forEach(function (v, k) { if (k.indexOf('utm_') === 0) q.set(k, v.slice(0, 150)); });
+  if (!q.toString()) return;
+  Object.keys(c).forEach(function (k) {
+    document.querySelectorAll('input[type=hidden][name=' + c[k] + ']').forEach(function (i) { i.value = q.get(k) || ''; });
+  });
+  document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+    var u = new URL(a.href);
+    q.forEach(function (v, k) { u.searchParams.set(k, v); });
+    a.href = u.pathname + u.search + u.hash;
+  });
+})();
+</script>'''
+
+
 def page(titre, description, chemin, contenu, onglet=None, contact=True, indexer=True,
          og_type='website', jsonld=None, extra='', script=''):
     entete_page = entete(onglet, contact)
     if contact:
-        contenu = contenu + '\n\n' + modele('contact.html')
+        contenu = contenu + '\n\n' + modele(contact if isinstance(contact, str) else 'contact.html')
     return f'''{tete(titre, description, chemin, og_type, jsonld, extra, indexer)}
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -321,6 +360,7 @@ def page(titre, description, chemin, contenu, onglet=None, contact=True, indexer
 </main>
 {modele('pied.html')}
 </div>
+{SUIVI if contact else ''}
 {script}
 </body>
 </html>
