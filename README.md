@@ -12,6 +12,7 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | `contenu/articles/` | Les articles du blog, un fichier JSON par article. |
 | `contenu/a-publier/` | Les articles prêts, publiés automatiquement un par semaine. |
 | `contenu/a-paraitre.json` | Les sujets annoncés dans « Prochains articles » sur la page Blog. |
+| `site/jeux/` | Soirée canapé, un jeu pour les soirées (télé + téléphones). Page à part : aucun lien depuis le site, non indexée par Google. |
 | `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Réalisations, L'entreprise, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
 | `outils/publication_auto.py` | Publie le prochain article de `contenu/a-publier/`. |
 | `.github/workflows/article-de-la-semaine.yml` | Lance `publication_auto.py` chaque mardi matin. |
@@ -19,7 +20,7 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | `outils/modeles/pages/` | Le contenu de chaque page du site, un fichier par page. |
 | `netlify.toml` | Indique à Netlify de publier le dossier `site/`. |
 
-Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/`) ni `site/sitemap.xml` : elles sont recréées par le script.
+Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/` et `site/jeux/`) ni `site/sitemap.xml` : elles sont recréées par le script.
 
 ## Modifier une page du site
 
