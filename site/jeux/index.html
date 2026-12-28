@@ -3004,6 +3004,7 @@ class Direct extends Lien {
     this.pouls = setInterval(() => this.verifie(), 2000);
   }
   options() { return Object.assign({ debug: 0 }, window.CANAPE_PEER || {}); }
+  rate(raison, etat) { const neuf = raison !== this.erreur && etat === this.etat; this.erreur = raison; if (neuf) this.fe.forEach(f => f(etat)); else this.passe(etat); }
   ouvre() {
     if (this.mort) return;
     const p = this.peer = this.role === 'tv' ? new window.Peer(PREFIXE + this.code.toLowerCase(), this.options()) : new window.Peer(this.options());
@@ -3011,21 +3012,33 @@ class Direct extends Lien {
     p.on('connection', c => this.branche(c));
     p.on('disconnected', () => { if (!this.mort && !p.destroyed) setTimeout(() => { try { if (!this.mort && p.disconnected && !p.destroyed) p.reconnect(); } catch (e) { /* on réessaiera */ } }, 1500); });
     p.on('error', e => {
-      if (e.type === 'unavailable-id') { this.erreur = 'code'; this.passe('refus'); return; }
-      if (e.type === 'peer-unavailable') { this.erreur = 'absente'; this.passe('perdu'); return; }
-      if (e.type === 'browser-incompatible') { this.erreur = 'navigateur'; this.passe('refus'); return; }
-      if (this.etat !== 'ok') { this.erreur = 'reseau'; this.passe('perdu'); }
+      if (e.type === 'unavailable-id') { this.rate('code', 'refus'); return; }
+      if (e.type === 'peer-unavailable') { this.depuis = 0; this.vue = false; this.rate('absente', 'perdu'); return; }
+      if (e.type === 'browser-incompatible') { this.rate('navigateur', 'refus'); return; }
+      if (this.etat !== 'ok' && !this.vue) this.rate('reseau', 'perdu');
     });
   }
   appelle() {
     if (this.mort || this.role === 'tv' || !this.peer || this.peer.disconnected || this.peer.destroyed) return;
-    this.essai = now();
-    this.branche(this.peer.connect(PREFIXE + this.code.toLowerCase(), { reliable: true, serialization: 'json' }));
+    this.essai = now(); if (!this.depuis) this.depuis = this.essai;
+    this.branche(this.appel = this.peer.connect(PREFIXE + this.code.toLowerCase(), { reliable: true, serialization: 'json' }));
   }
+  // La télé a répondu à l'appel en cours : elle est allumée, il ne manque que la liaison directe
+  repond() { const p = this.appel && this.appel.peerConnection; return !!(p && p.remoteDescription); }
+  accroche(c) { const l = this.cx[c.peer]; this.cx[c.peer] = { c, vu: now(), etat: l ? l.etat : null, envoye: '' }; this.pousse(true); }
   branche(c) {
-    c.on('open', () => { this.cx[c.peer] = { c, vu: now(), etat: null, envoye: '' }; if (this.role !== 'tv') this.passe('ok'); this.pousse(true); });
+    // Sur un réseau lent, deux appels du même téléphone peuvent aboutir. Le téléphone garde le premier
+    // et raccroche l'autre ; la télé suit celui sur lequel le téléphone parle.
+    c.on('open', () => {
+      const l = this.cx[c.peer];
+      if (l && l.c !== c && l.c.open) { if (this.role !== 'tv') c.close(); return; }
+      this.accroche(c);
+      if (this.role !== 'tv') { this.depuis = 0; this.vue = false; this.erreur = ''; this.passe('ok'); }
+    });
     c.on('data', d => {
-      const l = this.cx[c.peer]; if (!l || l.c !== c) return;
+      let l = this.cx[c.peer];
+      if (this.role === 'tv' && (!l || l.c !== c)) { this.accroche(c); l = this.cx[c.peer]; }
+      if (!l || l.c !== c) return;
       l.vu = now();
       if (d && d.s && typeof d.s === 'object') { l.etat = d.s; this.change(); }
     });
@@ -3043,9 +3056,11 @@ class Direct extends Lien {
   verifie() {
     const t = now();
     Object.keys(this.cx).forEach(k => { const l = this.cx[k]; try { if (l.c.open) l.c.send({ h: 1 }); } catch (e) { /* fermé */ } if (t - l.vu > 9000) { try { l.c.close(); } catch (e) { /* fermé */ } delete this.cx[k]; this.change(); if (this.role !== 'tv') this.passe('perdu'); } });
-    if (this.role !== 'tv' && !Object.keys(this.cx).length && t - (this.essai || 0) > 4500) {
-      if (this.peer && this.peer.destroyed) this.ouvre(); else this.appelle();
-    }
+    if (this.role === 'tv' || Object.keys(this.cx).length) return;
+    const rep = this.repond(); if (rep) this.vue = true;
+    if (this.vue && this.depuis && t - this.depuis > 7000) this.rate('liaison', 'perdu');
+    // Une télé qui a répondu a droit à plus de temps avant un nouvel appel
+    if (t - (this.essai || 0) > (rep ? 14000 : 4500)) { if (this.peer && this.peer.destroyed) this.ouvre(); else this.appelle(); }
   }
   pairs() { return Object.keys(this.cx).filter(k => this.cx[k].etat).map(k => ({ cle: k, etat: this.cx[k].etat })); }
   ferme() { this.mort = true; clearInterval(this.pouls); clearTimeout(this.retard); try { this.peer.destroy(); } catch (e) { /* fermé */ } super.ferme(); }
@@ -3294,7 +3309,7 @@ class Tele {
     s.textContent = typo(this.souci || (!n ? (this.lien ? 'Scanne le code pour t’asseoir.' : 'Prends ton téléphone et installe-toi.') : c ? `${c.nom} choisit le jeu.` : 'Prends ton téléphone et rejoins les robots.'));
   }
   surEtat(e) {
-    const m = { connexion: '', ok: '', perdu: 'Connexion coupée. On réessaie tout seul…', refus: DANS_CLAUDE ? 'Cette télé n’est pas connectée à Claude : les téléphones ne peuvent pas la rejoindre.' : 'Impossible d’ouvrir la partie depuis ce navigateur.' };
+    const m = { connexion: '', ok: '', perdu: 'Connexion coupée. On réessaie tout seul…', refus: DANS_CLAUDE ? 'Cette télé n’est pas connectée à Claude : les téléphones ne peuvent pas la rejoindre.' : 'Ce navigateur ne peut pas ouvrir la partie. Branche un ordinateur à la télé et ouvre cette page avec Chrome.' };
     this.souci = m[e] || ''; if (this.essai) this.souci = '';
     if (e === 'refus' && this.reseau.erreur === 'code' && this.surCodePris) this.surCodePris();
     this.salonMaj();
@@ -3990,7 +4005,7 @@ class Atelier {
 class Relais extends Lien {
   constructor(p) {
     super(); this.vrai = null;
-    p.then(v => { if (this.mort) { if (v) v.ferme(); return; } if (!v) { this.passe('refus'); this.change(); return; } this.vrai = v; if (this.mien) v.publie(this.mien); v.surChangement(() => this.change()); v.surEtat(e => { this.erreur = v.erreur; this.passe(e); }); });
+    p.then(v => { if (this.mort) { if (v) v.ferme(); return; } if (!v) { this.passe('refus'); this.change(); return; } this.vrai = v; if (this.mien) v.publie(this.mien); v.surChangement(() => this.change()); v.surEtat(e => { const neuf = this.erreur !== v.erreur && e === this.etat; this.erreur = v.erreur; if (neuf) this.fe.forEach(f => f(e)); else this.passe(e); }); });
   }
   publie(o) { this.mien = o; if (this.vrai) this.vrai.publie(o); }
   pairs() { return this.vrai ? this.vrai.pairs() : []; }
@@ -4047,7 +4062,7 @@ const appli = {
       else if (DANS_CLAUDE && tvs.length) h = `<h2>Choisis ta télé</h2><p class="tvs">${tvs.map(s => `<button type="button" data-tv="${s.c}">${s.c}</button>`).join('')}</p>`;
       else if (DANS_CLAUDE && e === 'refus') h = '<h2>Connexion impossible</h2><p>Connecte-toi à Claude avec un compte invité à cette page, puis rouvre-la.</p>';
       else if (DANS_CLAUDE) h = e === 'connexion' ? '<h2>On cherche la télé…</h2><p>Garde cette page ouverte.</p>' : '<h2>Aucune télé allumée</h2><p>Ouvre cette même page sur la télé, ou sur un ordinateur branché à la télé, et choisis «&nbsp;Afficher sur cet écran&nbsp;». Elle apparaîtra ici toute seule.</p>';
-      else if (choisi.length === 4 && net) h = net.erreur === 'absente' ? `<h2>Pas de télé avec le code ${choisi}</h2><p>Vérifie les quatre lettres affichées sur la télé.</p>` : e === 'refus' ? '<h2>Navigateur trop ancien</h2><p>Essaie avec Chrome ou Safari à jour.</p>' : `<h2>On cherche la télé ${choisi}…</h2><p>Vérifie que ton téléphone a Internet.</p>`;
+      else if (choisi.length === 4 && net) h = net.erreur === 'absente' ? `<h2>Pas de télé avec le code ${choisi}</h2><p>Vérifie les quatre lettres affichées sur la télé.</p>` : net.erreur === 'liaison' ? `<h2>La télé ${choisi} est là, mais la liaison ne passe pas</h2><p>Mets ton téléphone sur le même Wi-Fi que la télé, et coupe ton VPN si tu en as un. On réessaie tout seul.</p>` : e === 'refus' ? '<h2>Navigateur trop ancien</h2><p>Essaie avec Chrome ou Safari à jour.</p>' : `<h2>On cherche la télé ${choisi}…</h2><p>Vérifie que ton téléphone a Internet.</p>`;
       else h = '<h2>Quel est le code ?</h2><p>Il est affiché sur la télé.</p>';
       const saisie = !DANS_CLAUDE && !la; if (et.dataset.h !== h) { et.dataset.h = h; const f = document.activeElement === $('#code', et), v = ($('#code', et) || {}).value; et.innerHTML = h + (saisie ? `<input id="code" aria-label="Code de la télé" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(v || choisi)}">` : ''); if (f && saisie) { const c = $('#code', et); c.focus(); c.setSelectionRange(4, 4); } }
       const pris = la ? la.j.filter(p => p[5] && p[0] !== id).map(p => p[2]) : []; if (pris.indexOf(co) >= 0 && pris.length < 12) co = range(12).find(i => pris.indexOf(i) < 0);
