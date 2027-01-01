@@ -60,13 +60,14 @@ ENCART_PAR_DEFAUT = {
 }
 
 # Pages du site : chemin, fichier de contenu (outils/modeles/pages/), titre, description, onglet du menu,
-# priorité dans le plan du site (None : absente du plan et non indexée), formulaire de contact en bas.
+# priorité dans le plan du site (None : absente du plan et non indexée), formulaire de contact en bas,
+# date de dernière modification (maj).
 PAGES = [
-    {'chemin': '/', 'fichier': 'accueil', 'onglet': '/', 'priorite': '1.0',
+    {'chemin': '/', 'fichier': 'accueil', 'onglet': '/', 'priorite': '1.0', 'maj': '2027-01-01',
      'titre': 'Entreprise de nettoyage à Marseille | WI SERVICES',
      'description': 'Nettoyage professionnel à Marseille et dans les Bouches-du-Rhône : sinistres, fins de chantier, '
                     'bureaux, copropriétés. Devis gratuit sous 24 h.'},
-    {'chemin': '/prestations/', 'fichier': 'prestations', 'onglet': '/prestations/', 'priorite': '0.9',
+    {'chemin': '/prestations/', 'fichier': 'prestations', 'onglet': '/prestations/', 'priorite': '0.9', 'maj': '2027-01-01',
      'titre': 'Prestations de nettoyage à Marseille | WI SERVICES', 'nom': 'Prestations',
      'description': 'Sinistres, fins de chantier, bases vie, bureaux, copropriétés et vitrerie : les prestations de '
                     'nettoyage de WI SERVICES à Marseille et dans les Bouches-du-Rhône.'},
@@ -102,6 +103,11 @@ PAGES = [
      'titre': 'L\'entreprise, notre méthode, vos avis | WI SERVICES', 'nom': 'L\'entreprise',
      'description': 'WI SERVICES, entreprise de nettoyage fondée à Marseille par François Seni et Wakil : notre '
                     'méthode d\'intervention et les avis de nos clients.'},
+    {'chemin': '/plaquette/', 'fichier': 'plaquette', 'priorite': '0.5', 'maj': '2027-01-01',
+     'contact': 'contact-plaquette.html',
+     'titre': 'Notre plaquette à télécharger (PDF) | WI SERVICES', 'nom': 'Plaquette',
+     'description': 'La plaquette de WI SERVICES, entreprise de nettoyage à Marseille : prestations, avant et après, '
+                    'méthode et contacts. À lire en ligne ou à télécharger.'},
     {'chemin': '/contact/', 'fichier': 'contact', 'onglet': '/contact/', 'priorite': '0.8',
      'titre': 'Contact et devis gratuit | WI SERVICES', 'nom': 'Contact',
      'description': 'Demandez votre devis gratuit à WI SERVICES : 06 50 79 13 31, contact@wiservices.fr, '
@@ -119,7 +125,8 @@ PAGES = [
      'titre': 'Page introuvable | WI SERVICES',
      'description': 'Cette page n\'existe pas ou a été déplacée.'},
 ]
-DATE_PAGES_FIXES = '2026-12-23'
+DATE_PAGES_FIXES = '2026-12-23'  # date des pages sans « maj » dans la liste ci-dessus
+PLAQUETTE = os.path.join(SITE, 'assets', 'pdf', 'plaquette-wi-services.pdf')
 
 
 def e(texte):
@@ -143,6 +150,12 @@ def date_fr(iso):
 def modele(nom):
     with open(os.path.join(MODELES, nom), encoding='utf-8') as f:
         return f.read().strip()
+
+
+def avec_plaquette(contenu):
+    """Remplace <!-- plaquette --> par l'encart de téléchargement, et indique le poids réel du PDF."""
+    poids = f'{os.path.getsize(PLAQUETTE) / 1e6:.1f}&nbsp;Mo'.replace('.', ',')
+    return contenu.replace('<!-- plaquette -->', modele('plaquette.html')).replace('{{poids_plaquette}}', poids)
 
 
 # ------------------------------------------------------------------ lecture et contrôle des articles
@@ -571,7 +584,7 @@ def pages_du_site(articles):
         ld = json.load(f)
     sorties = {}
     for p in PAGES:
-        contenu = modele(os.path.join('pages', p['fichier'] + '.html'))
+        contenu = avec_plaquette(modele(os.path.join('pages', p['fichier'] + '.html')))
         graphe = []
         if p['chemin'] == '/':
             graphe = ld['accueil']
@@ -593,10 +606,10 @@ def pages_du_site(articles):
 def plan_du_site(articles):
     derniere = articles[0]['date'] if articles else DATE_PAGES_FIXES
     lignes = []
-    fixes = [(p['chemin'], p['priorite']) for p in PAGES if p['priorite']]
-    fixes.insert(1, ('/blog/', '0.8'))
-    for chemin, prio in fixes:
-        date = max(derniere, DATE_PAGES_FIXES) if chemin in ('/', '/blog/') else DATE_PAGES_FIXES
+    fixes = [(p['chemin'], p['priorite'], p.get('maj', DATE_PAGES_FIXES)) for p in PAGES if p['priorite']]
+    fixes.insert(1, ('/blog/', '0.8', DATE_PAGES_FIXES))
+    for chemin, prio, maj in fixes:
+        date = max(derniere, maj) if chemin in ('/', '/blog/') else maj
         lignes.append(f'  <url><loc>{BASE}{chemin}</loc><lastmod>{date}</lastmod><priority>{prio}</priority></url>')
     for a in articles:
         lignes.append(f'  <url><loc>{BASE}/blog/{a["slug"]}/</loc><lastmod>{a.get("date_maj", a["date"])}</lastmod><priority>0.7</priority></url>')
