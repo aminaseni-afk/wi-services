@@ -13,11 +13,13 @@ Site de WI SERVICES, entreprise de nettoyage professionnel à Marseille. Il est 
 | `contenu/a-publier/` | Les articles prêts, publiés automatiquement un par semaine. |
 | `contenu/a-paraitre.json` | Les sujets annoncés dans « Prochains articles » sur la page Blog. |
 | `site/jeux/` | Soirée canapé, un jeu pour les soirées (télé + téléphones). Page à part : aucun lien depuis le site, non indexée par Google. |
-| `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Réalisations, L'entreprise, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
+| `outils/publier.py` | Génère toutes les pages du site (Accueil, Prestations, Sinistres, Réalisations, L'entreprise, Plaquette, Contact, pages légales), le blog et le plan du site (`site/sitemap.xml`). |
 | `outils/publication_auto.py` | Publie le prochain article de `contenu/a-publier/`. |
 | `.github/workflows/article-de-la-semaine.yml` | Lance `publication_auto.py` chaque mardi matin. |
 | `outils/modeles/` | Le menu (`entete.html`), le formulaire de devis ajouté en bas de chaque page (`contact.html`) et le pied de page (`pied.html`). |
 | `outils/modeles/pages/` | Le contenu de chaque page du site, un fichier par page. |
+| `outils/modeles/plaquette.html` | L'encart « Notre plaquette », inséré dans une page à la place de `<!-- plaquette -->`. Le formulaire de la page Plaquette est dans `contact-plaquette.html`. |
+| `site/assets/pdf/plaquette-wi-services.pdf` | La plaquette à télécharger. Ses pages en images : `site/assets/img/plaquette-page-1.webp` à `-4.webp`, et `plaquette-vignette.webp` pour l'encart. |
 | `netlify.toml` | Indique à Netlify de publier le dossier `site/`. |
 
 Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/` et `site/jeux/`) ni `site/sitemap.xml` : elles sont recréées par le script.
@@ -27,6 +29,12 @@ Ne modifiez pas à la main les pages HTML de `site/` (sauf `site/qr/` et `site/j
 1. Modifier le texte dans `outils/modeles/pages/` (par exemple `prestations.html`). Pour le menu, c'est `outils/modeles/entete.html`, pour le formulaire de devis `outils/modeles/contact.html` : la modification s'applique alors à toutes les pages.
 2. Lancer `python3 outils/publier.py --verifier`.
 3. Envoyer sur `main` (une mise en ligne Netlify).
+
+## Mettre à jour la plaquette
+
+1. Remplacer `site/assets/pdf/plaquette-wi-services.pdf` en gardant le même nom : l'adresse reste valable partout.
+2. Remplacer les 4 images des pages (1200 × 1697) et la vignette (396 × 560) dans `site/assets/img/`.
+3. Lancer `python3 outils/publier.py --verifier` (le poids du PDF affiché se met à jour seul), puis envoyer sur `main`.
 
 ## Publier un article
 
